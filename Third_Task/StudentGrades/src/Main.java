@@ -55,36 +55,37 @@ void main() {
                 System.out.print("Enter student index (0-4): ");
                 int p = scanner.nextInt();
                 if (p >= 0 && p < studentCount)
-                    System.out.println(names[p] + " - " + /* Call getPerformanceLevel for grades[p] */);
+                    System.out.println(names[p] + " - " + getPerformanceLevel(p));
+
             }
             case 8 -> {
                 System.out.print("Name to search: ");
                 String q = scanner.nextLine();
-                int found = /* Call findStudentByName(...) */;
+                int found =  findStudentByName(q) ;
                 if (found != -1) System.out.println("Found at index " + found + ": " + names[found]);
                 else System.out.println("Student not found!");
             }
             case 9 -> {
-                int top = /* Call findTopStudent(...) */;
+                int top =  findTopStudent() ;
                 System.out.println("Top: " + names[top] + " (" + grades[top] + ")");
             }
             case 10 -> {
-                System.out.printf("Highest: %.2f%n", /* Call findHighestGrade(...) */);
-                System.out.printf("Lowest:  %.2f%n", /* Call findLowestGrade(...) */);
+                System.out.printf("Highest: %.2f%n", findHighestGrade() );
+                System.out.printf("Lowest:  %.2f%n", findLowestGrade() );
             }
             case 11 -> {
-                String[] failing = /* Call getFailingStudents(...) */;
+                String[] failing =  getFailingStudents();
                 if (failing.length == 0) System.out.println("No failing students!");
                 else for (String s : failing) System.out.println("- " + s);
             }
             case 12 -> {
                 System.out.print("Enter student index (0-4): ");
                 int s = scanner.nextInt();
-                if (s >= 0 && s < studentCount) /* Call displayStudentRecord for student s */;
+                if (s >= 0 && s < studentCount) displayStudentRecord(s);
                 else System.out.println("Invalid index!");
             }
-            case 13 -> /* Call displayClassReport(names, grades, studentCount) */;
-            case 14 -> /* Call displayTopPerformers(...) to show the top 3 */;
+            case 13 -> displayClassReport() ;
+            case 14 -> displayTopPerformers();
             case 0  -> System.out.println("Exiting... Thank you!");
             default -> System.out.println("Invalid choice! Try again.");
         }
@@ -214,20 +215,124 @@ void main() {
     //"Excellent" (≥90), "Good" (≥80), "Satisfactory" (≥70), "Needs Improvement" (≥60), "Failing" (<60).
 
 
-    void getPerformanceLevel(int index){
+    String getPerformanceLevel(int index){
         if(grades[index]>=90 && grades[index]<=100){
-            System.out.println("Excellent");
+             return "Excellent";
         }
         else if(grades[index]>=80 && grades[index]<=89){
-            System.out.println("Good");
+             return  "Good";
         }
         else if(grades[index]>=70 && grades[index]<=79) {
-            System.out.println("Satisfactory");
+             return "Satisfactory";
         }
         else if(grades[index]>=60 && grades[index]<=69){
-            System.out.println("Needs Improvement");
+            return "Needs Improvement";
         }
         else {
-            System.out.println("Failing");
+            return "Failing";
         }
     }
+    int findStudentByName(String StudentName){
+        for(int i =0;i<studentCount;i++){
+            if (StudentName == names[i]) {return i;}
+            break;
+        }
+
+        return -1;
+    }
+
+    int findTopStudent(){
+        int top = 0 ;
+        for(int i =1;i<studentCount;i++){
+            if ( grades[i] > grades[top]) {
+                top=i;
+            }
+        }
+        return top;
+    }
+
+    double findHighestGrade(){
+        int top = 0 ;
+        for(int i =1;i<studentCount;i++){
+            if ( grades[i] > grades[top]) {
+                top=i;
+            }
+        }
+        return grades[top];
+    }
+
+    double findLowestGrade(){
+        int top = 0 ;
+        for(int i =1;i<studentCount;i++){
+            if ( grades[i] < grades[top]) {
+                top=i;
+            }
+        }
+        return grades[top];
+    }
+
+    String[] getFailingStudents(){
+        int failcount=0;
+
+        for(int i =0;i<studentCount;i++){
+            if (!isPassingGrade(grades[i])){
+                failcount++;}
+        }
+
+        String [] failing =new String [failcount];
+
+        for(int i =0;i<studentCount;i++){
+                if (!isPassingGrade(grades[i])){
+                    failing[i]=names[i];
+                }
+        }
+
+        System.out.println("Number of failing Studet: " + failcount );
+        return failing;
+    }
+
+    void displayStudentRecord(int index) {
+
+        System.out.println("\n===== Student Record =====");
+
+        System.out.println("Name: " + names[index]);
+        System.out.println("Grade: " + grades[index]);
+        System.out.println("Letter: " +
+                getLetterGrade(index));
+
+        System.out.println("Performance: " +
+                getPerformanceLevel(index));
+    }
+
+    void displayClassReport() {
+        System.out.println("\n==================== CLASS REPORT ====================");
+
+        System.out.printf("%-25s %-15s %-10s%n", "Student Name", "Grade", "Letter");
+        System.out.println("======================================================");
+
+        for (int i = 0; i < studentCount; i++) {
+            System.out.printf("%-25s %-15.2f %-10s%n", names[i], grades[i], getLetterGrade(i));
+        }
+
+        System.out.println("======================================================");
+    }
+
+    void displayTopPerformers() {
+        System.out.printf("%-25s %-15s %-10s%n", "Student Name", "Grade", "Letter");
+        System.out.println("======================================================");
+
+        // Sort student indices by their grades in descending order (highest first)
+        Integer[] topIndices = IntStream.range(0, grades.length)
+                .boxed()
+                .sorted((a, b) -> Double.compare(grades[b], grades[a]))
+                .limit(3)
+                .toArray(Integer[]::new);
+
+        for (int idx : topIndices) {
+            System.out.printf("%-25s %-15.2f %-10s%n", names[idx], grades[idx], getLetterGrade(idx));
+        }
+
+        System.out.println("======================================================");
+    }
+
+
