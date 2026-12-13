@@ -115,23 +115,13 @@ void main() {
         System.out.println("0.  Exit");
         System.out.print("Enter your choice: ");
     }
-    boolean isValidGrade(double grade){
-        int idx=0;
-            while(grade != grades[idx]){
-                System.out.println(grade + "Grade not found");
-                return false;
-            }
-            System.out.println(grade + "Valid Grade");
-            return true;
+    boolean isValidGrade(double grade) {
+        return grade >= 0 && grade <= 100;
     }
-    boolean isValidName(String name){
-        int idx=0;
-        while(name != names[idx]){
-            System.out.println(name + "Grade not found");
-            return false;
-        }
-        System.out.println(name + "Valid Grade");
-        return true;
+    boolean isValidName(String name) {
+        return name != null &&
+                !name.trim().isEmpty() &&
+                name.matches("[a-zA-Z ]+");
     }
     boolean isPassingGrade(double grade){
         int idx=0;
