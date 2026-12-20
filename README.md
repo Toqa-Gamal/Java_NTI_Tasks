@@ -1,10 +1,23 @@
 # NTI Java Tasks
 
-Collection of my Java tasks from the NTI course.
+A collection of my Java and test automation tasks from the Software Testing Diploma (HireReady program) at NTI.
 
-## Tasks
-- Task01-Java Shop Management System
+## Repository Structure
 
-## Tech
+| Folder | Description |
+|--------|-------------|
+| [First_Task](./First_Task) | Task 01 - Java Shop Management System |
+| [Second _Task](<./Second _Task>) | Task 02 - Java task using functions |
+| [Third_Task/StudentGrades](./Third_Task/StudentGrades) | Task 03 - Student Grades |
+| [Automation_Day_1](./Automation_Day_1) | Automation testing exercises - Day 1 |
+| [Automation_Day_2](./Automation_Day_2) | Automation testing exercises - Day 2 |
+
+## Tech Stack
+
 - Java (JDK 17)
+- Selenium WebDriver, TestNG
 - IntelliJ IDEA / Eclipse
+
+## Author
+
+**Toqa Gamal**
