@@ -33,12 +33,12 @@ public class BaseTest {
         driver.quit();
     }
 
-    // email unique لكل test
+   
     protected String generateEmail() {
         return "toqa" + System.currentTimeMillis() + "@test.com";
     }
 
-    // بتعمل account جديد وبتسيب اليوزر logged in
+  
     protected String createNewUser() {
         String email = generateEmail();
 
