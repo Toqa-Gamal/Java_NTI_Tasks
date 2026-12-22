@@ -2,16 +2,34 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="All Test Suite">
     <test verbose="2" preserve-order="true"
-          name="C:/Users/L125-PC0/Downloads/Java_NTI_Tasks-main/Java_NTI_Tasks-main/AutomationExercise_POM_TC1_to_TC5">
+          name="C:/Users/L125-PC0/Downloads/Java_NTI_Tasks-main/Java_NTI_Tasks-main/AutomationExercise_POM_TC1_to_TC15">
         <classes>
             <class name="org.example.AccountDeletedPageTest">
                 <methods>
                     <include name="deleteAccount"/>
                 </methods>
             </class>
+            <class name="org.example.CartPageTest">
+                <methods>
+                    <include name="verifySubscriptionInCartPage"/>
+                    <include name="addProductsInCart"/>
+                </methods>
+            </class>
+            <class name="org.example.CheckoutPageTest">
+                <methods>
+                    <include name="placeOrderRegisterWhileCheckout"/>
+                    <include name="placeOrderRegisterBeforeCheckout"/>
+                </methods>
+            </class>
+            <class name="org.example.ContactUsPageTest">
+                <methods>
+                    <include name="submitContactUsForm"/>
+                </methods>
+            </class>
             <class name="org.example.HomePageTest">
                 <methods>
                     <include name="logoutUser"/>
+                    <include name="verifySubscription"/>
                 </methods>
             </class>
             <class name="org.example.LoginPageTest">
@@ -21,9 +39,25 @@
                     <include name="registerWithExistingEmail"/>
                 </methods>
             </class>
+            <class name="org.example.ProductDetailsPageTest">
+                <methods>
+                    <include name="verifyAllProductsAndProductDetails"/>
+                    <include name="verifyProductQuantityInCart"/>
+                </methods>
+            </class>
+            <class name="org.example.ProductsPageTest">
+                <methods>
+                    <include name="searchProduct"/>
+                </methods>
+            </class>
             <class name="org.example.SignupPageTest">
                 <methods>
-                    <exclude name="registerUser"/>
+                    <include name="registerUser"/>
+                </methods>
+            </class>
+            <class name="org.example.TestCasesPageTest">
+                <methods>
+                    <include name="verifyTestCasesPage"/>
                 </methods>
             </class>
         </classes>
