@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="All Test Suite">
+    <test verbose="2" preserve-order="true"
+          name="C:/Users/L125-PC0/Downloads/Java_NTI_Tasks-main/Java_NTI_Tasks-main/AutomationExercise_POM_TC1_to_TC5">
+        <classes>
+            <class name="org.example.AccountDeletedPageTest">
+                <methods>
+                    <include name="deleteAccount"/>
+                </methods>
+            </class>
+            <class name="org.example.HomePageTest">
+                <methods>
+                    <include name="logoutUser"/>
+                </methods>
+            </class>
+            <class name="org.example.LoginPageTest">
+                <methods>
+                    <include name="loginWithCorrectCredentials"/>
+                    <include name="loginWithIncorrectCredentials"/>
+                    <include name="registerWithExistingEmail"/>
+                </methods>
+            </class>
+            <class name="org.example.SignupPageTest">
+                <methods>
+                    <exclude name="registerUser"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
