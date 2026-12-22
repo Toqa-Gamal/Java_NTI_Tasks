@@ -22,7 +22,6 @@ public class LoginTest extends BaseTest{
     public void verifyValidLogin(String username) {
         LoginPage login = new LoginPage(driver);
 
-
         login.fillLoginPage(username,"secret_sauce");
         login.submitForm();
     }
