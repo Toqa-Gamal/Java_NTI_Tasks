@@ -10,7 +10,7 @@ A collection of my Java and test automation tasks from the Software Testing Dipl
 | [Second _Task](<./Second _Task>) | Task 02 - Java task using functions |
 | [Third_Task/StudentGrades](./Third_Task/StudentGrades) | Task 03 - Student Grades |
 | [Automation_Day_1](./Automation_Day_1) | Automation testing exercises - Day 1 |
-| [Automation_Day_2](./Automation_Day_2) | Automation testing exercises - Day 2 |
+| [Automation_Day_2](./Automation_Day_2) | Automation Testing Exercises - Day 2 (BDD with Cucumber & TestNG XML) |
 | [AutomationExercise_POM_TC1_to_TC10](./AutomationExercise_POM_TC1_to_TC10) |  10 Automation testing exercises - Application on Page Object Model  |
 
 ## Tech Stack
