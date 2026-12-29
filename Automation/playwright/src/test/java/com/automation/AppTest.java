@@ -117,7 +117,7 @@ public class AppTest {
 @Test
  void invalidLoginShowsError() {
 
-        System.out.println("\n========== TEST 1: InValid LOGIN ==========");
+        System.out.println("\n========== TEST 2: InValid LOGIN ==========");
 
         // 1. CSS selector: # means we are locating an element by its ID.
         System.out.println("STEP 1: Entering the username...");
