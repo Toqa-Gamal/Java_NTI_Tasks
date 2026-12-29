@@ -106,9 +106,6 @@ public class AppTest {
         );
 
         System.out.println("Inventory URL verified successfully.");
-
-        // Allow students to observe the final browser state.
-        System.out.println("STEP 6: Keeping the browser open for observation...");
      
 
         System.out.println("RESULT: TEST 1 PASSED!");
