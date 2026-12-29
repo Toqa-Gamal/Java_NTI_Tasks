@@ -109,7 +109,7 @@ public class AppTest {
 
         // Allow students to observe the final browser state.
         System.out.println("STEP 6: Keeping the browser open for observation...");
-        page.waitForTimeout(3000);
+     
 
         System.out.println("RESULT: TEST 1 PASSED!");
         System.out.println("==============================================\n");
